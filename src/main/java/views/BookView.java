@@ -1,67 +1,34 @@
 package views;
 
 import models.Book;
-
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 public class BookView {
-    public void displayAllBooks(List<Book> books) {
+
+    public void displayBooksList(List<Book> books) {
         if (books.isEmpty()) {
             System.out.println("Книжок не знайдено.");
-        } else  {
-            System.out.println("Знайдені книги:");
+        }
+        else {
             for (Book b : books) {
                 System.out.println(b);
             }
         }
     }
 
-
-    public <T> void displayBookBy(List<Book> books, T sortValue, String sortBy) {
-        List<Book> sortedBooks = new ArrayList<>();
-        switch (sortBy) {
-            case "author":
-                for (Book b : books) {
-                    if (sortValue instanceof String value &&
-                            b.getAuthor().equalsIgnoreCase(value)) {
-                        sortedBooks.add(b);
-                    }
-                }
-                break;
-            case "publisher":
-                for (Book b : books) {
-                    if (sortValue instanceof String value &&
-                            b.getPublisher().equalsIgnoreCase(value)) {
-                        sortedBooks.add(b);
-                    }
-                }
-                break;
-            case "year":
-                for (Book b : books) {
-                    if (sortValue instanceof Integer value &&
-                            b.getYear() < value) {
-                        sortedBooks.add(b);
-                    }
-                }
-        }
-
-        if (sortedBooks.isEmpty()) {
-            System.out.println("Книжок не знайдено.");
-        } else {
-            System.out.println("Знайдені книги:");
-            for (Book b : sortedBooks) {
-                System.out.println(b);
-            }
-        }
+    public void Ask(String title) {
+        System.out.println(title);
     }
 
-    public void SortBooksPublisher(List<Book> books) {
-        Comparator<Book> publisherComparator = Comparator.comparing(Book::getPublisher);
-        books.sort(publisherComparator);
-        for (Book b : books) {
-            System.out.println(b);
-        }
+    public void PrintMenu(){
+        System.out.println("\n=== МЕНЮ ===");
+        System.out.println("1. Показати всі книги.");
+        System.out.println("2. Показати книги за автору.");
+        System.out.println("3. Показати книги за видавництвом.");
+        System.out.println("4. Показати книги виданих пізніше вказаного року.");
+        System.out.println("5. Відсортувати книги за видавництвом.");
+        System.out.println("0. Вихід\n");
+        System.out.println("Ваш вибір: ");
     }
 }

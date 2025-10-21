@@ -6,6 +6,7 @@ import views.BookView;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.io.IOException;
 import java.util.Scanner;
@@ -36,57 +37,87 @@ public class BookController {
         }
     }
 
+    public <T> void GetBookBy(T sortValue, String sortBy) {
+        List<Book> sortedBooks = new ArrayList<>();
+        switch (sortBy) {
+            case "author":
+                for (Book b : books) {
+                    if (sortValue instanceof String value &&
+                            b.getAuthor().equalsIgnoreCase(value)) {
+                        sortedBooks.add(b);
+                    }
+                }
+                break;
+            case "publisher":
+                for (Book b : books) {
+                    if (sortValue instanceof String value &&
+                            b.getPublisher().equalsIgnoreCase(value)) {
+                        sortedBooks.add(b);
+                    }
+                }
+                break;
+            case "year":
+                for (Book b : books) {
+                    if (sortValue instanceof Integer value &&
+                            b.getYear() < value) {
+                        sortedBooks.add(b);
+                    }
+                }
+                break;
+        }
+        bookView.displayBooksList(sortedBooks);
+    }
+
+    public void SortBooksPublisher() {
+        Comparator<Book> publisherComparator = Comparator.comparing(Book::getPublisher);
+        books.sort(publisherComparator);
+        bookView.displayBooksList(books);
+    }
+
     private void PressEnterKey() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("\nНатисніть Enter щоб продовжити.");
+        bookView.Ask("\nНатисніть Enter щоб продовжити.");
         sc.nextLine();
     }
 
-    public void startMenu()
+    public void start()
     {
         Scanner sc = new Scanner(System.in);
         String choice;
 
         do
         {
-            System.out.println("\n=== МЕНЮ ===");
-            System.out.println("1. Показати всі книги.");
-            System.out.println("2. Показати книги за автору.");
-            System.out.println("3. Показати книги за видавництвом.");
-            System.out.println("4. Показати книги виданих пізніше вказаного року.");
-            System.out.println("5. Відсортувати книги за видавництвом.");
-            System.out.println("0. Вихід\n");
-            System.out.println("Ваш вибір: ");
+            bookView.PrintMenu();
             choice = sc.nextLine();
 
             switch (choice) {
                 case "1":
-                    bookView.displayAllBooks(books);
+                    bookView.displayBooksList(books);
                     PressEnterKey();
                     break;
                 case "2":
                     String author;
-                    System.out.println("Автор: ");
+                    bookView.Ask("Автор: ");
                     author = sc.nextLine();
-                    bookView.displayBookBy(books, author, "author");
+                    GetBookBy(author, "author");
                     PressEnterKey();
                     break;
                 case "3":
                     String publisher;
-                    System.out.println("Видавництво: ");
+                    bookView.Ask("Видавництво: ");
                     publisher = sc.nextLine();
-                    bookView.displayBookBy(books, publisher, "publisher");
+                    GetBookBy(publisher, "publisher");
                     PressEnterKey();
                     break;
                 case "4":
                     int year;
-                    System.out.println("Рік: ");
+                    bookView.Ask("Рік: ");
                     year = Integer.parseInt(sc.nextLine());
-                    bookView.displayBookBy(books, year, "year");
+                    GetBookBy(year, "year");
                     PressEnterKey();
                     break;
                 case "5":
-                    bookView.SortBooksPublisher(books);
+                    SortBooksPublisher();
                     PressEnterKey();
                     break;
             }
