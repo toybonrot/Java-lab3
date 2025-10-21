@@ -1,7 +1,6 @@
 package views;
 
 import models.Book;
-import java.util.Comparator;
 import java.util.List;
 
 public class BookView {
